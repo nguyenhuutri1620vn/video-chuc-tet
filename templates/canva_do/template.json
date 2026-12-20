@@ -1,0 +1,52 @@
+{
+  "name": "Đỏ truyền thống (nền Canva)",
+  "background": "bg.png",
+  "title": [
+    255,
+    214,
+    102
+  ],
+  "text": [
+    255,
+    244,
+    214
+  ],
+  "accent": [
+    255,
+    214,
+    102
+  ],
+  "stroke": [
+    70,
+    0,
+    0
+  ],
+  "glow": [
+    0,
+    0,
+    0,
+    170
+  ],
+  "badge_fill": [
+    150,
+    10,
+    20
+  ],
+  "badge_text": [
+    255,
+    214,
+    102
+  ],
+  "sparkle": [
+    255,
+    222,
+    120
+  ],
+  "frame": false,
+  "title_y": 300,
+  "source": "Canva generate-image (AI), 20/12/2026, design DAHeQvjbtOE",
+  "license": "Nội dung tạo bằng AI trên Canva – kiểm tra Canva AI Product Terms trước khi bán",
+  "content_y_shift": -90,
+  "intro": "lixi",
+  "foreground": "draw:mai"
+}

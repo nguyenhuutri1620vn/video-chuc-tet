@@ -13,6 +13,9 @@ preview/
 !templates/**/*.mp3
 !templates/**/*.mp4
 
+# Thư viện giọng: chứa giọng đọc tên người nhận → không commit, xem README
+voice_lib/
+
 # Python
 __pycache__/
 *.pyc

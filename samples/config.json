@@ -2,6 +2,11 @@
   "order_id": "mau-001",
   "customer_name": "Nguyễn Văn Mẫu",
   "template": "do_truyen_thong",
+  "music": "",
+  "music_start": 0,
+  "music_volume_db": -4,
+  "sfx": "",
+  "sfx_volume_db": 0,
   "sender_name": "Nguyễn Văn Mẫu",
   "sender_role": "Tư vấn viên bảo hiểm",
   "sender_phone": "0909 000 000",
@@ -16,5 +21,6 @@
   ],
   "wishes_by_group": {},
   "fonts": {},
-  "name_y": 700
+  "name_y": 700,
+  "voice": "female_mid"
 }
