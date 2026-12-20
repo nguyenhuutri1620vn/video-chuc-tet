@@ -7,6 +7,7 @@ from __future__ import annotations
 import platform
 import re
 import unicodedata
+from dataclasses import dataclass
 from pathlib import Path
 
 # ---- Định dạng video ----
@@ -15,11 +16,48 @@ FPS = 30
 DURATION = 15.0
 
 # ---- Mốc thời gian (giây) ----
-T_NAME = (0.0, 4.4)    # tên to giữa màn hình, hiện từ khung đầu (ảnh xem trước Zalo)
-T_VOICE = 0.6          # giọng đọc bắt đầu
-T_WISH = (4.6, 11.4)   # "Gửi chị Lan," + lời chúc
-T_SIGN = (11.6, 15.0)  # chữ ký
-MAX_VOICE_SEC = 4.0    # giọng dài hơn sẽ bị cắt + cảnh báo
+T_NAME = (0.0, 3.2)    # tên to giữa màn hình, hiện từ khung đầu (ảnh xem trước Zalo)
+T_VOICE = 0.6          # giọng đọc câu chào "Chúc mừng năm mới, chị Lan!" bắt đầu
+T_WISH = (3.4, 12.2)   # "Gửi chị Lan," + lời chúc (giọng đọc từng dòng)
+T_WISH_VOICE = 3.9     # giọng đọc dòng lời chúc đầu tiên bắt đầu
+WISH_GAP = 0.25        # nghỉ giữa hai dòng lời chúc được đọc
+MAX_WISH_TEMPO = 1.25  # lời chúc đọc dài hơn khung → tăng tốc tối đa 1.25 lần, quá thì cảnh báo
+T_SIGN = (12.4, 15.0)  # chữ ký
+MAX_VOICE_SEC = 2.8    # câu chào dài hơn sẽ bị cắt + cảnh báo
+
+# Mở đầu "rút thiệp từ bao lì xì" (mẫu có "intro": "lixi"). Bao KHÔNG in tên người nhận
+# (bao thật in lời cầu chúc "Lộc"); tên là cao trào, hiện trên thiệp khi thiệp đã mở.
+#   0 → T_CAPTION[1]: dòng nhỏ "Một phong lộc xuân gửi riêng / cô Ngọc Hương" phía trên bao
+#                     (khung đầu vẫn có tên → ảnh xem trước Zalo cá nhân hóa)
+#   T_FLAP: nắp bao lật mở · T_INTRO_RISE: thiệp rút lên · T_INTRO_OUT: bao rơi, thiệp phóng to
+#   T_REVEAL: tên viết tay hiện trên thiệp + vệt nhũ vàng quét qua, giọng chào đọc tên cùng lúc
+T_CAPTION = (0.0, 0.9)
+T_FLAP = (0.45, 0.8)
+T_POPS = (0.45, 0.72, 0.99)   # "bụp bụp bụp": 3 chùm pháo hoa nhỏ nở trên màn hình + tiếng, cùng mốc
+T_INTRO_RISE = (0.75, 1.6)
+T_INTRO_OUT = (1.6, 2.3)
+T_REVEAL = 2.1
+SWEEP_SEC = 0.7        # vệt nhũ vàng quét qua tên
+ENV_H = 820            # chiều cao bao lì xì trên khung 720×1280
+ENV_TOP = 480
+INTRO_DROP = H - ENV_TOP + 60  # quãng bao rơi xuống (px)
+CAPTION_Y = 380        # dòng nhỏ phía trên bao
+CARD_NAME_Y = 600      # tên trên thiệp (cộng content_y_shift của mẫu); "Thân gửi" phía trên
+
+
+@dataclass(frozen=True)
+class Timeline:
+    """Mốc thời gian của một video; mẫu lì xì dùng LIXI, các mẫu khác dùng CLASSIC."""
+    name: tuple[float, float]       # tên to
+    voice: float                    # câu chào bắt đầu
+    wish: tuple[float, float]       # khối lời chúc hiện
+    wish_voice: float               # giọng đọc dòng lời chúc đầu tiên
+    caption: tuple[float, float] | None = None
+
+
+CLASSIC = Timeline(T_NAME, T_VOICE, T_WISH, T_WISH_VOICE)
+LIXI = Timeline(name=(T_REVEAL, T_WISH[1]), voice=T_REVEAL + 0.1, wish=(T_REVEAL + 0.6, T_WISH[1]),
+                wish_voice=3.6, caption=T_CAPTION)  # wish_voice: sớm nhất; thực tế nối sau câu mở
 
 # ---- Vị trí chữ ----
 NAME_Y = 700           # tâm dòng tên to
@@ -42,6 +80,10 @@ SENSITIVE_COLUMN_RE = re.compile(
 )
 
 # Font mặc định theo hệ điều hành (ưu tiên config.json → fonts)
+# Font viết tay cho tên trên thiệp (mẫu lì xì). Snell Roundhand là font hệ thống macOS;
+# máy khác hoặc khi bán: đặt "fonts.script" trong config.json (vd. Dancing Script, giấy phép OFL).
+SCRIPT_FONTS = [("/System/Library/Fonts/Supplemental/SnellRoundhand.ttc", 2)]
+
 DEFAULT_FONTS = {
     "Linux": [
         "/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf",

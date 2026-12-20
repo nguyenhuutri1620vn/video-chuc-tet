@@ -34,7 +34,7 @@ Nguyên tắc: **làm cái bán được trước**. Mỗi giai đoạn kết th
 | # | Việc | FR | DoD |
 |---|---|---|---|
 | 2.1 | `--preview N` / `--preview-rows` | FR4 | 3 video mẫu ≤ 1 phút |
-| 2.2 | `make_voice_batch.py`: dedupe cặp (xưng hô, tên), gọi make-voice (giọng có sẵn hoặc giọng sales có đồng ý), điền cột `audio`, hỗ trợ cột `doc_la` | FR3 | 300 dòng → audio đủ, có trang nghe thử |
+| 2.2 | `make_voice_batch.py`: dedupe cặp (xưng hô, tên), tạo audio bằng nguồn giọng **được phép dùng thương mại** (xem Q17), điền cột `audio`, hỗ trợ cột `doc_la` | FR3 | 300 dòng → audio đủ, có trang nghe thử; ghi nguồn giọng + giấy phép vào log của đơn |
 | 2.3 | Ghép audio: offset 0.6s, loudnorm, nhạc nền + ducking, luôn có stream audio | FR3 | ffprobe có audio, 15s |
 | 2.4 | Cấu trúc template `templates/<id>/template.json`; chuyển mẫu đỏ sang dạng này | FR5 | Thêm mẫu không sửa code |
 | 2.5 | Mẫu `vang_kim` (tự vẽ) + mẫu `giay_cat` (tải nền Canva, kiểm tra vùng giữa) | FR5 | 3 mẫu chạy được |
@@ -93,7 +93,7 @@ Từ 15/01: **đóng băng tính năng**, chỉ sửa lỗi.
 | D2 | Tạm làm trên máy hiện tại, Trí sẽ chuyển sang máy cá nhân sau. |
 | D3 | Tên hiện từ **0.0s** (`T_NAME=(0.0,4.4)`), giọng vẫn bắt đầu ở 0.6s. |
 | D4 | Lời chúc **được** chứa `{xung_ho}` → lời chúc overlay theo từng người, nền không chứa lời chúc. |
-| D5 | make-voice dùng giọng có sẵn **hoặc** giọng của chính người sales (gói "giọng thật"), có đồng ý. |
+| D5 | make-voice dùng giọng có sẵn **hoặc** giọng của chính người sales (gói "giọng thật"), có đồng ý. *(20/12: engine hiện tại của make-voice-free cấm dùng thương mại – xem Q4b, Q17.)* |
 | D6 | Không có GPU NVIDIA → tối ưu tốc độ bằng CPU (encode lại một phần, stream copy đoạn chữ ký). |
 | D7 | Chấp nhận các đề xuất: FR9 validate, FR10 quản lý job, FR11 QA contact sheet, cột `doc_la`; xưng hô thêm ông/bà/bạn; cho phép họ tên đầy đủ, > 22 ký tự thì xuống 2 dòng; các giả định khác trong bảng cũ. |
 
@@ -102,7 +102,7 @@ Từ 15/01: **đóng băng tính năng**, chỉ sửa lỗi.
 | # | Câu hỏi | Ảnh hưởng | Giả định tạm |
 |---|---|---|---|
 | Q1 | Mục tiêu bao nhiêu đơn cả mùa? *(Trí: chưa biết)* | Cần tối ưu đến đâu | ~20 đơn, ≤ 5 đơn/ngày |
-| Q4b | "TTS không cho thương mại" nghĩa là gì: (a) make-voice là công cụ nội bộ, không bán ra – OK; hay (b) **mô hình/giọng có sẵn có giấy phép cấm dùng thương mại**? Nếu (b) thì bán video có giọng đó là vi phạm giấy phép → phải đổi giọng/mô hình trước khi bán. | Pháp lý FR3, gói Cơ bản | Cần xác nhận trước 05/01 |
+| Q17 | Chọn nguồn giọng đọc hợp lệ cho bán hàng (thay cho OmniVoice, xem mục "Kiểm tra make-voice-free"): thu âm người thật + `import`; TTS thương mại (cần đổi quy tắc "không gọi API ngoài"); mô hình mở cho phép thương mại; hoặc mở bán trước gói "chỉ hiện chữ". | FR3, mọi gói có giọng, bảng giá | Cần chốt trước 05/01 |
 | Q5 | Đơn < 100 hoặc > 300 video tính giá thế nào? | Bảng giá | Có lời chúc mặc định theo mẫu |
 | Q6 | Thanh toán: cọc trước hay sau duyệt mẫu? Có xuất hóa đơn? | Trạng thái job | Cọc 50% trước khi render lô |
 | Q7 | Khách gửi dữ liệu qua kênh nào? | Bảo mật, tài liệu bán hàng | File Excel mẫu gửi qua Zalo |
@@ -111,3 +111,40 @@ Từ 15/01: **đóng băng tính năng**, chỉ sửa lỗi.
 | Q14 | Drive: tải tay hay tự động? Chia sẻ theo link hay email? | FR7 | Tải tay, chia sẻ theo email |
 | Q15 | Xóa sau 7 ngày tính từ ngày giao? Giữ config cho năm sau? | FR8 | Có, giữ config đã bỏ dữ liệu cá nhân |
 | Q16 | CPU/RAM của laptop cá nhân? | NFR1 | 4 nhân, 8 GB |
+
+## Kiểm tra make-voice-free (20/12/2026)
+
+### Q4b – đã trả lời: trường hợp (b), bán video có giọng hiện tại là **vi phạm giấy phép**
+
+- Engine duy nhất của make-voice-free là `voicestudio`, chạy mô hình **k2-fsa/OmniVoice**: trọng số **CC-BY-NC-4.0** (cấm thương mại); audio tokenizer theo Boson Higgs Audio 2 Community Licence. Code khai báo `commercial_ok = False` (`make_voice_free/engines/voicestudio.py`) và `licence_guard` chặn trừ khi có `--allow-noncommercial`.
+- Bán video cho khách là dùng thương mại → **không được** chạy với `--allow-noncommercial` cho đơn trả tiền.
+- Ảnh hưởng theo gói:
+
+| Gói | Kết luận |
+|---|---|
+| Cơ bản (giọng máy `narrator_young/mid/deep`) | Vi phạm: các giọng này do OmniVoice tạo rồi dùng lại OmniVoice để nhân bản. |
+| Giọng thật (nhân bản giọng sales) | Vẫn vi phạm: có đồng ý của sales giải quyết quyền giọng nói, nhưng mô hình vẫn NC. |
+| Chỉ hiện chữ / không giọng | Không bị ảnh hưởng. |
+
+- Các phương án dự phòng trong spec make-voice-free (F5-TTS, viXTTS) theo hiểu biết hiện tại **cũng có trọng số gốc phi thương mại** (F5-TTS do dữ liệu Emilia; viXTTS dựa trên XTTS-v2 / Coqui Public Model License) → đọc lại model card trước khi chọn.
+- Hướng xử lý: xem Q17.
+
+### Ghi chú kỹ thuật khi tích hợp (áp dụng cho engine nào cũng vậy)
+
+- Điểm nối: `make-voice-free voice <cap>.txt <cap>.wav --voice <profile>.json` – mỗi cặp (xưng hô, tên) đã dedupe ghi ra một `.txt` (dùng `doc_la` nếu có), gọi qua subprocess dạng `list[str]`. Với thu âm người thật: dùng quy trình `import` (khớp file theo tên).
+- Tốc độ VoiceStudio ~30 s/câu (nạp lại mô hình mỗi lần) → 300 tên khác nhau ≈ 2,5 giờ. Mục tiêu "300 video ≤ 15 phút" chỉ tính phần render.
+- OmniVoice không có seed → tạo lại sẽ ra giọng hơi khác. Giữ `.cache/` từ lúc render mẫu đến render lô để giọng khách đã duyệt là giọng được giao.
+- Đầu ra WAV 48 kHz, s24le, mono, **không** chuẩn hóa âm lượng → loudnorm/ducking vẫn làm ở video-chuc-tet (FR3 AC2, AC4). Độ dài cho phép 0,3–14 s; video cần ≤ 4,0 s.
+- make-voice-free chưa có đọc số tiếng Việt / từ điển phát âm (P3) → tên khó vẫn dựa vào `doc_la` + duyệt mẫu.
+
+### Rủi ro pháp lý khác cần kiểm tra trước khi nhận đơn thật (chưa phải ý kiến luật sư)
+
+| # | Việc | Ghi chú |
+|---|---|---|
+| L1 | Dữ liệu cá nhân (Luật Bảo vệ dữ liệu cá nhân 2025) | Trí là **bên xử lý dữ liệu** cho khách đặt hàng → có thỏa thuận ngắn bằng văn bản: mục đích, chỉ tên + xưng hô, xóa sau 7 ngày. |
+| L2 | Giọng người sales (gói giọng thật) | Có thể bị coi là dữ liệu sinh trắc học (nhạy cảm) → đồng ý rõ ràng, lưu bằng chứng trong job, xóa mẫu giọng sau đơn. |
+| L3 | Gắn nhãn nội dung AI | Pháp luật mới về công nghiệp công nghệ số/AI hướng tới bắt buộc gắn nhãn → cân nhắc thêm dòng nhỏ "Giọng đọc tạo bằng AI" (nếu dùng TTS). |
+| L4 | Canva + nhạc nền | Q13; Canva Content License cho việc bán lại; nhạc tự tạo/CC0. |
+| L5 | Tin nhắn hàng loạt | Tool không gửi; người sales tự chịu trách nhiệm chống tin nhắn rác → nhắc trong `README.txt` khi giao. |
+| L6 | Thuế / đăng ký kinh doanh | Kê khai doanh thu cá nhân kinh doanh; kiểm tra ngưỡng chịu thuế hiện hành. |
+| L7 | Hợp đồng lao động công việc chính | Kiểm tra điều khoản làm thêm/cạnh tranh (bổ sung cho quy tắc không dùng máy/thời gian nơi làm việc). |

@@ -1,0 +1,18 @@
+{
+  "name": "Pháo hoa giao thừa (tự vẽ, có chuyển động)",
+  "background": "draw:fireworks",
+  "title": [255, 214, 102],
+  "text": [255, 250, 240],
+  "accent": [255, 214, 102],
+  "stroke": [10, 8, 40],
+  "glow": [0, 0, 20, 190],
+  "badge_fill": [45, 30, 100],
+  "badge_text": [255, 214, 102],
+  "sparkle": [255, 240, 200],
+  "frame": true,
+  "title_y": 250,
+  "source": "Tự vẽ bằng code (make_base.py)",
+  "license": "Tự tạo",
+  "intro": "lixi",
+  "foreground": "draw:mai+lantern"
+}

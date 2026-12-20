@@ -1,0 +1,18 @@
+{
+  "name": "Vàng kim sang trọng (nền Canva)",
+  "background": "bg.png",
+  "title": [150, 16, 16],
+  "text": [95, 35, 10],
+  "accent": [165, 18, 18],
+  "stroke": [255, 246, 222],
+  "glow": [255, 250, 235, 210],
+  "badge_fill": [165, 18, 18],
+  "badge_text": [255, 220, 120],
+  "sparkle": [255, 255, 235],
+  "frame": false,
+  "title_y": 250,
+  "source": "Canva generate-image (AI), 20/12/2026, media MAHeQpxLEjI",
+  "license": "Nội dung tạo bằng AI trên Canva – kiểm tra Canva AI Product Terms trước khi bán",
+  "intro": "lixi",
+  "foreground": "draw:mai+lantern"
+}

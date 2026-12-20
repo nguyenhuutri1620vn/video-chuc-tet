@@ -90,6 +90,8 @@ Khách liên hệ (Zalo/FB)
 
 Cần bổ sung: gói "chỉ hiện chữ" (không giọng) – dùng khi TTS đọc sai tên; đơn giá cho đơn lẻ < 100 và > 300 (xem Q5).
 
+> **Lưu ý (20/12/2026):** gói Cơ bản và Giọng thật chưa được bán với giọng từ make-voice-free hiện tại – mô hình OmniVoice cấm dùng thương mại (CC-BY-NC-4.0). Mô tả "giọng máy" / "giọng thật" phụ thuộc nguồn giọng chốt ở Q17 ([plan.md](plan.md)).
+
 ## 8. Yêu cầu chính (tóm tắt – chi tiết ở requirements.md)
 
 | ID | Tên | Ưu tiên |
@@ -117,7 +119,8 @@ Cần bổ sung: gói "chỉ hiện chữ" (không giọng) – dùng khi TTS đ
 | Lộ dữ liệu khách hàng | TB | Chỉ lưu tên + xưng hô; `.gitignore`; lệnh xóa đơn; không đưa lên git |
 | Thumbnail Zalo lấy khung đầu không có tên | TB | Đã chốt: hiện tên từ frame 0 (D3) |
 | Làm trên máy công ty | Cao (pháp lý) | Đang tạm làm trên máy hiện tại; chuyển sang máy cá nhân trước khi nhận đơn thật (D2) |
-| Giấy phép TTS/giọng có sẵn cấm dùng thương mại | Cao (pháp lý) | Làm rõ Q4b trước 05/01; nếu cấm thì đổi mô hình/giọng |
+| Giấy phép TTS/giọng có sẵn cấm dùng thương mại | **Đã xảy ra** (pháp lý) | Q4b đã trả lời (20/12): OmniVoice trong make-voice-free là CC-BY-NC-4.0 → không dùng cho đơn trả tiền. Chốt nguồn giọng hợp lệ (Q17) trước 05/01; chưa có thì bán gói "chỉ hiện chữ". Chi tiết: [plan.md](plan.md#kiểm-tra-make-voice-free-20122026) |
+| Dữ liệu cá nhân, giọng sales, nhãn AI, thuế, hợp đồng lao động | TB (pháp lý) | Checklist L1–L7 trong [plan.md](plan.md#kiểm-tra-make-voice-free-20122026) |
 
 ## 10. Mốc thời gian
 

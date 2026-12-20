@@ -1,5 +1,3 @@
-# Cần thêm ffmpeg + ffprobe trong PATH
+# Cần thêm ffmpeg + ffprobe trong PATH (không cần drawtext: chữ vẽ bằng Pillow)
 pillow
 openpyxl   # đọc danh sách .xlsx
-pandas     # dùng bởi render_batch.py (code cũ)
-cairocffi  # dùng bởi make_base.py (code cũ)

@@ -1,0 +1,9 @@
+{
+  "engine": "voicestudio",
+  "reference_audio": "female_mid.wav",
+  "reference_text": "Chúc mừng năm mới! Chúc cả nhà một năm an khang thịnh vượng, sức khỏe dồi dào và vạn sự như ý.",
+  "consent": true,
+  "speed": 1.0,
+  "seed": 0,
+  "gain_db": 0
+}
