@@ -1,0 +1,19 @@
+# Dữ liệu khách thật – KHÔNG commit
+jobs/
+out/
+preview/
+*.xlsx
+!samples/*.xlsx
+*.csv
+!samples/*.csv
+*.mp4
+*.wav
+*.mp3
+*.zip
+!templates/**/*.mp3
+!templates/**/*.mp4
+
+# Python
+__pycache__/
+*.pyc
+.venv/

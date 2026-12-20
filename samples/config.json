@@ -1,0 +1,20 @@
+{
+  "order_id": "mau-001",
+  "customer_name": "Nguyễn Văn Mẫu",
+  "template": "do_truyen_thong",
+  "sender_name": "Nguyễn Văn Mẫu",
+  "sender_role": "Tư vấn viên bảo hiểm",
+  "sender_phone": "0909 000 000",
+  "photo": "",
+  "initials": "NM",
+  "subtitle": "Xuân Đinh Mùi 2027",
+  "wishes": [
+    "Năm mới an khang, thịnh vượng",
+    "Chúc {xung_ho} và gia đình luôn mạnh khỏe",
+    "Vạn sự như ý, tiền vào như nước",
+    "Cảm ơn {xung_ho} đã đồng hành cùng em"
+  ],
+  "wishes_by_group": {},
+  "fonts": {},
+  "name_y": 700
+}
